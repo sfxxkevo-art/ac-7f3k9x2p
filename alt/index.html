@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>واجهة مراسلات زجاجية</title>
+<!--
+شرح:
+هذا ملف HTML واحد يجمع الواجهة والتنسيق والتفاعلات التجريبية.
+- احفظه باسم index.html وافتحه بالمتصفح لمعاينة التصميم.
+- يحتوي CSS داخل <style> وJavaScript داخل <script>.
+- البيانات تجريبية فقط؛ لا يوجد اتصال بـ Supabase أو Firebase في هذه النسخة.
+- المكالمات الصوتية والفيديو ظاهرة وعليها «قريبًا».
+- لاحقًا يمكن فصل CSS إلى style.css وJavaScript إلى app.js وربط البيانات الحقيقية.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+:root{--blue:#2684ff;--glass:rgba(255,255,255,.09);--border:rgba(255,255,255,.14);--text:#f6f8ff;--muted:#aab5d3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:'Cairo',sans-serif;color:var(--text);background:radial-gradient(ellipse at 15% 20%,#3b568b 0%,transparent 40%),radial-gradient(ellipse at 90% 70%,#4a3f66 0%,transparent 35%),linear-gradient(145deg,#080f22,#111d3c 55%,#080d1d);background-attachment:fixed}
+button,input{font:inherit}button{color:inherit;cursor:pointer;border:0}
+.app{width:100%;max-width:480px;min-height:100vh;margin:auto;padding:18px 16px 112px;position:relative;overflow:hidden}
+.glass{background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);box-shadow:0 8px 30px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.06)}
+header{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 25px}
+.header-actions{display:flex;gap:10px}
+.icon-btn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(20px);font-size:24px}
+h1{font-size:28px;font-weight:800;letter-spacing:-.5px}.subtitle{color:var(--muted);font-size:12px;margin-top:2px}
+.tabs{display:flex;gap:5px;padding:6px;border-radius:22px;margin-bottom:22px}
+.tab{flex:1;padding:11px 4px;border-radius:17px;background:transparent;color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
+.tab.active{background:linear-gradient(135deg,#398dff,#1764e7);color:white;box-shadow:0 4px 18px #267dff66}
+.section-title{font-size:13px;color:var(--muted);margin:0 5px 12px}
+.chat-list{display:flex;flex-direction:column;gap:10px}
+.chat{display:flex;align-items:center;gap:13px;padding:15px 13px;border-radius:23px;min-height:94px;transition:.2s;cursor:pointer}
+.chat:active{transform:scale(.98)}
+.avatar{width:56px;height:56px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;font-size:27px;background:linear-gradient(145deg,#627aa8,#202d4e);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 0 15px rgba(255,255,255,.1)}
+.avatar.purple{background:linear-gradient(145deg,#b18bff,#493578)}.avatar.green{background:linear-gradient(145deg,#70cdb5,#205a58)}.avatar.orange{background:linear-gradient(145deg,#f2b36b,#74472d)}
+.chat-info{flex:1;min-width:0}.chat-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.chat-name{font-weight:700;font-size:15px}.chat-time{font-size:11px;color:var(--muted);white-space:nowrap}
+.chat-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:5px}.chat-preview{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.unread{min-width:21px;height:21px;padding:0 6px;border-radius:50px;display:grid;place-items:center;background:var(--blue);font-size:11px;font-weight:700}
+.new-chat{margin:22px 0;padding:12px 18px 12px 22px;border-radius:30px;display:flex;align-items:center;gap:12px;background:rgba(40,126,255,.15);border:1px solid rgba(93,160,255,.45);font-weight:700}
+.plus{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#57a5ff,#1764ee);box-shadow:0 0 20px #247fff77;font-size:27px}
+.bottom-nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:452px;padding:10px 8px;border-radius:28px;display:flex;justify-content:space-around;z-index:10;background:rgba(28,40,72,.76);border:1px solid rgba(255,255,255,.19);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);box-shadow:0 8px 35px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1)}
+.nav-item{flex:1;min-width:0;padding:8px 2px;border-radius:18px;background:transparent;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);position:relative;font-size:11px}
+.nav-icon{font-size:23px;line-height:1.3}.nav-item.active{color:#70b1ff;background:rgba(55,130,255,.13)}
+.soon{position:absolute;top:-5px;right:50%;transform:translateX(50%);background:#2379f8;color:white;padding:1px 7px;border-radius:10px;font-size:9px;white-space:nowrap}
+.search-box{display:none;margin:-8px 0 18px;padding:10px 15px;border-radius:18px;gap:10px;align-items:center}.search-box.show{display:flex}
+.search-box input{background:transparent;border:0;outline:0;color:white;width:100%;font-size:14px}.search-box input::placeholder{color:var(--muted)}
+.toast{position:fixed;bottom:105px;left:50%;transform:translate(-50%,20px);background:rgba(28,42,72,.94);border:1px solid var(--border);border-radius:18px;padding:12px 20px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:20;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{display:none;position:fixed;inset:0;background:rgba(4,8,20,.65);backdrop-filter:blur(10px);z-index:30;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}
+.modal-card{width:100%;max-width:380px;border-radius:26px;padding:23px}.modal-card h2{font-size:20px;margin-bottom:15px}.modal-card input{width:100%;padding:13px;border-radius:15px;background:rgba(255,255,255,.08);border:1px solid var(--border);color:white;outline:0;margin-bottom:15px}
+.modal-actions{display:flex;gap:10px}.modal-actions button{flex:1;padding:11px;border-radius:15px;background:rgba(255,255,255,.1)}.modal-actions .primary{background:var(--blue)}
+@media(min-width:600px){body{padding:30px 0}.app{min-height:850px;border:1px solid rgba(255,255,255,.1);border-radius:35px;background:rgba(7,14,32,.15)}.bottom-nav{bottom:30px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div><h1>المحادثات</h1><div class="subtitle">ابقَ على تواصل مع من تحب</div></div>
+  <div class="header-actions"><button class="icon-btn" id="searchBtn" aria-label="بحث">⌕</button><button class="icon-btn" id="menuBtn" aria-label="المزيد">⋯</button></div>
+</header>
+<div class="search-box glass" id="searchBox"><span>⌕</span><input id="searchInput" type="text" placeholder="ابحث عن محادثة..."></div>
+<div class="tabs glass"><button class="tab active" data-filter="all">الكل</button><button class="tab" data-filter="groups">المجموعات</button><button class="tab" data-filter="favorites">المفضلة</button></div>
+<div class="section-title">أحدث المحادثات</div>
+<div class="chat-list" id="chatList">
+  <div class="chat glass" data-name="أحمد" data-type="person" data-favorite="true"><div class="avatar">✈️</div><div class="chat-info"><div class="chat-top"><span class="chat-name">أحمد</span><span class="chat-time">9:37 م</span></div><div class="chat-bottom"><span class="chat-preview">حاضر يا برو 👍</span><span class="unread">2</span></div></div></div>
+  <div class="chat glass" data-name="العائلة" data-type="group" data-favorite="true"><div class="avatar purple">👨‍👩‍👧‍👦</div><div class="chat-info"><div class="chat-top"><span class="chat-name">العائلة</span><span class="chat-time">8:12 م</span></div><div class="chat-bottom"><span class="chat-preview">أرسل صورة جديدة 📷</span><span class="unread">5</span></div></div></div>
+  <div class="chat glass" data-name="الأصدقاء" data-type="group" data-favorite="false"><div class="avatar green">👥</div><div class="chat-info"><div class="chat-top"><span class="chat-name">الأصدقاء</span><span class="chat-time">7:45 م</span></div><div class="chat-bottom"><span class="chat-preview">🎙️ رسالة صوتية · 0:12</span><span class="unread">3</span></div></div></div>
+  <div class="chat glass" data-name="F1 Fans" data-type="group" data-favorite="false"><div class="avatar">🏎️</div><div class="chat-info"><div class="chat-top"><span class="chat-name">F1 Fans 🏁</span><span class="chat-time">أمس</span></div><div class="chat-bottom"><span class="chat-preview">الموسم الجديد قادم قريبًا!</span></div></div></div>
+  <div class="chat glass" data-name="مجموعة الدراسة" data-type="group" data-favorite="false"><div class="avatar orange">📚</div><div class="chat-info"><div class="chat-top"><span class="chat-name">مجموعة الدراسة</span><span class="chat-time">السبت</span></div><div class="chat-bottom"><span class="chat-preview">تم إرسال ملف جديد 📄</span></div></div></div>
+  <div class="chat glass" data-name="سارة" data-type="person" data-favorite="true"><div class="avatar purple">🌅</div><div class="chat-info"><div class="chat-top"><span class="chat-name">سارة</span><span class="chat-time">الجمعة</span></div><div class="chat-bottom"><span class="chat-preview">شكرًا لك ❤️</span></div></div></div>
+</div>
+<button class="new-chat glass" id="newChatBtn"><span class="plus">+</span><span>بدء محادثة جديدة</span></button>
+</div>
+<nav class="bottom-nav">
+  <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>الإعدادات</span></button>
+  <button class="nav-item" data-page="people"><span class="nav-icon">♙</span><span>الأشخاص</span></button>
+  <button class="nav-item" data-page="calls"><span class="soon">قريبًا</span><span class="nav-icon">☎</span><span>المكالمات</span></button>
+  <button class="nav-item active" data-page="chats"><span class="nav-icon">▰</span><span>المحادثات</span></button>
+</nav>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="modal-card glass"><h2>بدء محادثة جديدة</h2><input id="newChatName" type="text" placeholder="اسم الشخص أو المجموعة"><div class="modal-actions"><button id="cancelModal">إلغاء</button><button class="primary" id="createChat">إنشاء</button></div></div></div>
+<script>
+const toast=document.getElementById('toast'),searchBtn=document.getElementById('searchBtn'),searchBox=document.getElementById('searchBox'),searchInput=document.getElementById('searchInput'),chatList=document.getElementById('chatList'),tabs=[...document.querySelectorAll('.tab')],navItems=[...document.querySelectorAll('.nav-item')],modal=document.getElementById('modal');
+let currentFilter='all',toastTimer;
+function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200)}
+function filterChats(){const q=searchInput.value.trim().toLowerCase();[...chatList.querySelectorAll('.chat')].forEach(c=>{const matchName=c.dataset.name.toLowerCase().includes(q),type=c.dataset.type,fav=c.dataset.favorite==='true';let matchFilter=currentFilter==='all'||(currentFilter==='groups'&&type==='group')||(currentFilter==='favorites'&&fav);c.style.display=matchName&&matchFilter?'flex':'none'})}
+searchBtn.addEventListener('click',()=>{searchBox.classList.toggle('show');if(searchBox.classList.contains('show'))searchInput.focus();else{searchInput.value='';filterChats()}});
+searchInput.addEventListener('input',filterChats);
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));t.classList.add('active');currentFilter=t.dataset.filter;filterChats()}));
+function wireChat(c){c.addEventListener('click',()=>showToast('فتح محادثة '+c.dataset.name))}
+document.querySelectorAll('.chat').forEach(wireChat);
+navItems.forEach(item=>item.addEventListener('click',()=>{const page=item.dataset.page;if(page==='calls'){showToast('المكالمات الصوتية والفيديو قريبًا');return}navItems.forEach(n=>n.classList.remove('active'));item.classList.add('active');showToast(page==='people'?'قسم الأشخاص':page==='settings'?'قسم الإعدادات':'المحادثات')}));
+document.getElementById('newChatBtn').addEventListener('click',()=>{modal.classList.add('show');document.getElementById('newChatName').focus()});
+document.getElementById('cancelModal').addEventListener('click',()=>modal.classList.remove('show'));
+document.getElementById('createChat').addEventListener('click',()=>{const input=document.getElementById('newChatName'),name=input.value.trim();if(!name){showToast('اكتب اسم المحادثة أولًا');return}const c=document.createElement('div');c.className='chat glass';c.dataset.name=name;c.dataset.type='person';c.dataset.favorite='false';c.innerHTML='<div class="avatar">👤</div><div class="chat-info"><div class="chat-top"><span class="chat-name"></span><span class="chat-time">الآن</span></div><div class="chat-bottom"><span class="chat-preview">ابدأ المحادثة الآن</span></div></div>';c.querySelector('.chat-name').textContent=name;wireChat(c);chatList.prepend(c);input.value='';modal.classList.remove('show');currentFilter='all';tabs.forEach(t=>t.classList.toggle('active',t.dataset.filter==='all'));filterChats();showToast('تم إنشاء محادثة تجريبية')});
+document.getElementById('menuBtn').addEventListener('click',()=>showToast('المزيد من الخيارات قريبًا'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+</script>
+</body>
+</html>
