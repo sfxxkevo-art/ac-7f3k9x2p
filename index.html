@@ -371,6 +371,18 @@ html:not([data-theme=dark]) #toast{background:rgba(255,255,255,.95)}
 #modal-card{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 html:not([data-theme=dark]) .m.mine,html[data-theme=dark] .m.mine{background:linear-gradient(135deg,#3f78ff,#2650d6);color:#fff;border-color:transparent}
 .m.mine .t,.m.mine .tick{color:#d6e2ff}
+
+/* v5.1 mobile header fit */
+#chat-info{min-width:0;flex:1 1 auto}
+#chat-info b,#chat-info small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:700px){
+  #chat-head{gap:6px;padding:8px 10px}
+  #chat-head .hbtn{width:34px;height:34px;flex:0 0 auto}
+  #chat-head .hbtn svg,#chat-head #search-btn svg{width:17px;height:17px}
+  #chat-head #search-btn,#chat-head #conv-menu{padding:4px 6px;flex:0 0 auto}
+  #chat-avatar{flex:0 0 auto}
+  #back{padding:4px 2px;flex:0 0 auto}
+}
 </style>
 </head>
 <body>
@@ -447,7 +459,7 @@ html:not([data-theme=dark]) .m.mine,html[data-theme=dark] .m.mine{background:lin
     <div id="placeholder" class="empty">اختر محادثة</div>
     <div id="chat" class="hidden">
       <header id="chat-head">
-        <button id="back" class="ghost" type="button">‹ رجوع</button>
+        <button id="back" class="ghost" type="button" title="رجوع" aria-label="رجوع"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
         <span id="chat-avatar"></span>
         <div id="chat-info" class="grow">
           <b id="chat-title"></b>
