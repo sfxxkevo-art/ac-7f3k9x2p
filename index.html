@@ -215,7 +215,6 @@ html[data-theme=dark] .screen{background:rgba(5,9,20,.6)}
 #vp-prog::before{content:"";position:absolute;inset-inline:0;height:4px;border-radius:3px;background:rgba(128,142,175,.38)}
 #vp-fill{position:absolute;inset-inline-start:0;height:4px;border-radius:3px;background:var(--brand);width:0%}
 #vp-time{font-size:11.5px;color:var(--muted);direction:ltr;min-width:76px;text-align:center}
-#voice-prev{margin:8px 12px 12px;padding:6px 10px;border-radius:32px;box-shadow:0 8px 26px rgba(0,0,0,.22)}
 #vp-play{background:linear-gradient(135deg,#3f78ff,#2650d6);color:#fff;border:0;border-radius:50%}
 #vp-prog::before{height:6px;border-radius:4px}
 #vp-fill{height:6px;border-radius:4px}
@@ -512,6 +511,9 @@ body.kb::before{display:none}
 .vprog{position:absolute;left:10px;right:10px;bottom:8px;height:14px;display:flex;align-items:center;cursor:pointer;z-index:2}
 .vprog::before{content:"";position:absolute;left:0;right:0;height:4px;border-radius:3px;background:rgba(255,255,255,.4)}
 .vfill{position:absolute;inset-inline-start:0;height:4px;border-radius:3px;background:#fff;width:0%}
+
+/* voice preview capsule wins over the shared glass rule by order */
+#voice-prev{margin:8px 12px 12px;padding:6px 10px;border-radius:32px;box-shadow:0 8px 26px rgba(0,0,0,.22)}
 </style>
 </head>
 <body>
