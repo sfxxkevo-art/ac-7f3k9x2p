@@ -532,14 +532,15 @@ body.kb::before{display:none}
 #voice-prev{margin:8px 12px 12px;padding:6px 10px;border-radius:32px;box-shadow:0 8px 26px rgba(0,0,0,.22)}
 
 /* pending media send, inside the conversation */
-.m.pending{position:relative;background:rgba(63,120,255,.14);border:1px dashed rgba(63,120,255,.5)}
-.m.pending .pic,.m.pending .pvid{max-width:210px;max-height:210px;border-radius:12px;display:block}
-.m.pending .pstat{display:flex;align-items:center;gap:7px;font-size:12.5px;margin-top:7px;opacity:.85}
+.m.pending{position:relative;padding:6px 6px 8px;width:226px;max-width:80%;background:rgba(63,120,255,.14);border:1px dashed rgba(63,120,255,.5);overflow:hidden;white-space:normal}
+.m.pending .pvid{width:214px;max-width:100%;height:auto;border-radius:11px;display:block;background:#05070d}
+.m.pending .pic{width:214px;max-width:100%;max-height:214px;object-fit:cover;border-radius:11px;display:block}
+.m.pending .pstat{display:flex;align-items:center;gap:7px;font-size:12.5px;line-height:1.45;margin:8px 4px 0;opacity:.9}
 .m.pending .pspin{width:13px;height:13px;border-radius:50%;border:2px solid rgba(120,140,180,.35);border-top-color:currentColor;animation:spin .8s linear infinite;flex:0 0 auto}
-.m.pending .pbar{height:4px;border-radius:3px;background:rgba(120,140,180,.28);margin-top:6px;overflow:hidden;display:none}
+.m.pending .pbar{height:4px;border-radius:3px;background:rgba(120,140,180,.28);margin:7px 4px 0;overflow:hidden;display:none}
 .m.pending .pfill{display:block;height:100%;width:0;background:currentColor;transition:width .25s ease}
 .m.pending.indet .pbar{display:block}
-.m.pending .pcancel{position:absolute;top:6px;inset-inline-end:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(10,16,34,.55);color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
+.m.pending .pcancel{position:absolute;top:11px;inset-inline-end:11px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(10,16,34,.55);color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
 .m.pending .pcancel svg{width:13px;height:13px}
 /* message entrance: keep it alive even while the keyboard class is on */
 @keyframes msgIn7{from{transform:translate3d(0,22px,0) scale(.955);opacity:0}to{transform:none;opacity:1}}
@@ -698,4 +699,4 @@ const mk=(n)=>{let s=mods[n];for(const k of Object.keys(urls)){s=s.split('./'+k+
 ['config','deco','stickers','media','app'].forEach(mk);
 await import(urls.app);</script>
 </body>
-       </html>
+           </html>
